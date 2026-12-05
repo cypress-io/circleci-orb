@@ -1,0 +1,18 @@
+description: >
+  Splits Cypress end-to-end tests across 3 machines without Cypress Cloud
+  using the `--shard <index>/<total>` flag (Cypress 16.6.0+). Each machine
+  runs a deterministic share of the spec files. CIRCLE_NODE_INDEX is 0-based
+  and `--shard` is 1-based, hence the + 1. `--shard` cannot be combined with
+  `--record`; to load balance with Cypress Cloud, use `--parallel --record`
+  instead (see the recording example).
+usage:
+  version: 2.1
+  orbs:
+    cypress: cypress-io/cypress@7
+  workflows:
+    use-my-orb:
+      jobs:
+        - cypress/run:
+            parallelism: 3
+            start-command: "npm run start"
+            cypress-command: "npx cypress run --shard $((CIRCLE_NODE_INDEX + 1))/$CIRCLE_NODE_TOTAL"
