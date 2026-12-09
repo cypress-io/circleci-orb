@@ -82,8 +82,10 @@ parameters:
     type: integer
     default: 1
     description: |
-      Number of Circle machines to use for load balancing, min 1
-      (requires `parallel` and `record` flags in your `cypress-command`)
+      Number of Circle machines to split your Cypress tests across, min 1.
+      Pass the matching flags in your `cypress-command`: either `--parallel --record`
+      to load balance with Cypress Cloud, or `--shard $((CIRCLE_NODE_INDEX + 1))/$CIRCLE_NODE_TOTAL`
+      (Cypress 16.6.0+) to split specs without Cypress Cloud. `--shard` cannot be combined with `--record`.
   node-version:
     type: string
     default: "26.13.1" # keep in sync with executors/default.yml

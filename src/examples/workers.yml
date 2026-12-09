@@ -1,0 +1,16 @@
+description: >
+  Runs Cypress end-to-end tests across 2 local worker processes on a single
+  machine using the `--workers <n>` flag (Cypress 16.6.0+), and reports one
+  combined result. Each worker runs its own browser, so use a larger
+  resource_class than the default medium.
+usage:
+  version: 2.1
+  orbs:
+    cypress: cypress-io/cypress@7
+  workflows:
+    use-my-orb:
+      jobs:
+        - cypress/run:
+            resource_class: large
+            start-command: "npm run start"
+            cypress-command: "npx cypress run --workers 2"
